@@ -24,8 +24,67 @@ export const FREE_CHECK_LABELS = {
   email: "Email",
   website: "Website URL",
   businessType: "Business type",
+  audience: "Who is the site for?",
   goal: "What's your biggest goal for the site?",
 } as const;
+
+export const AUDIENCE_HINT = "The audience or customers it should reach.";
+
+export const OPTIONAL_CONTEXT_LABELS = {
+  legend: "Tell us a little more (optional)",
+  market: "Market or service area",
+  competitors: "Competitor URLs",
+  pains: "What customers struggle with",
+  notFor: "Who it\u2019s not for",
+  traffic: "Current traffic or leads",
+  reviews: "Reviews link",
+} as const;
+
+export const OPTIONAL_CONTEXT_HINTS = {
+  market: "City, region, or online.",
+  competitors: "Two or three, one per line.",
+  traffic: "If you know it.",
+  reviews: "A Google Business Profile, or another reviews page.",
+} as const;
+
+/** Called out on the order form because the audit compares these sites. */
+export const TRUE_NORTH_COMPETITOR_LABEL = "2 or 3 competitor URLs";
+
+export const TRUE_NORTH_COMPETITOR_HINT =
+  "One per line. Leave blank and we\u2019ll pick them with you.";
+
+export type OptionalContextValues = {
+  market: string;
+  competitors: string;
+  pains: string;
+  notFor: string;
+  traffic: string;
+  reviews: string;
+};
+
+export const emptyOptionalContext: OptionalContextValues = {
+  market: "",
+  competitors: "",
+  pains: "",
+  notFor: "",
+  traffic: "",
+  reviews: "",
+};
+
+/** Readable FormSubmit keys. Blank answers stay in the payload. */
+export function optionalContextPayload(
+  values: OptionalContextValues,
+  competitorKey: string = OPTIONAL_CONTEXT_LABELS.competitors,
+): Record<string, string> {
+  return {
+    [OPTIONAL_CONTEXT_LABELS.market]: values.market.trim(),
+    [competitorKey]: values.competitors.trim(),
+    [OPTIONAL_CONTEXT_LABELS.pains]: values.pains.trim(),
+    [OPTIONAL_CONTEXT_LABELS.notFor]: values.notFor.trim(),
+    [OPTIONAL_CONTEXT_LABELS.traffic]: values.traffic.trim(),
+    [OPTIONAL_CONTEXT_LABELS.reviews]: values.reviews.trim(),
+  };
+}
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

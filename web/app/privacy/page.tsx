@@ -43,15 +43,21 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Start a project (contact form):</strong> your name, email address, what you
-            need, and a short message about the project, plus the authorization checkbox.
+            need, and a short message about the project. Choosing a free Website Check opens
+            that form instead of sending this one.
           </li>
           <li>
             <strong>Free Website Check form:</strong> your name, email address, website URL,
-            business type, your biggest goal for the site, and the authorization checkbox.
+            business type, who the site is for, your biggest goal for the site, and the
+            authorization checkbox. Optional: market or service area, competitor URLs, what
+            customers struggle with, who it{"\u2019"}s not for, current traffic or leads, and a
+            reviews link.
           </li>
           <li>
             <strong>True North Audit order form:</strong> your name, email address, website URL,
-            and the authorization checkbox.
+            and the authorization checkbox. Optional: market or service area, 2 or 3 competitor
+            URLs, what customers struggle with, who it{"\u2019"}s not for, current traffic or
+            leads, and a reviews link.
           </li>
         </ul>
         <p>

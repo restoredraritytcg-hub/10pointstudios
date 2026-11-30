@@ -1,13 +1,24 @@
 "use client";
 
 import { useId, useState, type FormEvent, type ReactNode } from "react";
-import { OFFER_EMAIL, ORDER_AUTHORIZATION, submitOffer, validEmail } from "@/lib/offer";
+import { OptionalContextFields } from "@/components/OptionalContextFields";
+import {
+  OFFER_EMAIL,
+  ORDER_AUTHORIZATION,
+  TRUE_NORTH_COMPETITOR_HINT,
+  TRUE_NORTH_COMPETITOR_LABEL,
+  emptyOptionalContext,
+  optionalContextPayload,
+  submitOffer,
+  validEmail,
+  type OptionalContextValues,
+} from "@/lib/offer";
 
-type Fields = { name: string; email: string; website: string };
-type Errors = Partial<Record<keyof Fields | "authorized", string>>;
+type Fields = { name: string; email: string; website: string } & OptionalContextValues;
+type Errors = Partial<Record<"name" | "email" | "website" | "authorized", string>>;
 type Status = { kind: "idle" } | { kind: "invalid" } | { kind: "success" } | { kind: "error"; mailto: string };
 
-const empty: Fields = { name: "", email: "", website: "" };
+const empty: Fields = { name: "", email: "", website: "", ...emptyOptionalContext };
 const SUBJECT = "True North Audit order \u2014 10Point Studios";
 
 function validate(fields: Fields, authorized: boolean): Errors {
@@ -70,6 +81,7 @@ export function TrueNorthOrderForm() {
       Name: fields.name.trim(),
       Email: fields.email.trim(),
       "Website URL": fields.website.trim(),
+      ...optionalContextPayload(fields, TRUE_NORTH_COMPETITOR_LABEL),
       Authorization: ORDER_AUTHORIZATION,
       Confirmed: "yes",
     };
@@ -153,6 +165,13 @@ export function TrueNorthOrderForm() {
           onChange={(event) => set("website", event.target.value)}
         />
       </Field>
+      <OptionalContextFields
+        idPrefix="order"
+        values={fields}
+        onChange={(key, value) => set(key, value)}
+        competitorLabel={TRUE_NORTH_COMPETITOR_LABEL}
+        competitorHint={TRUE_NORTH_COMPETITOR_HINT}
+      />
       <div className="field check-field">
         <label className="check-label" htmlFor="order-authorized">
           <input
