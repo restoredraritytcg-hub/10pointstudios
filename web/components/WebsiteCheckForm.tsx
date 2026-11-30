@@ -1,12 +1,17 @@
 "use client";
 
 import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { OptionalContextFields } from "@/components/OptionalContextFields";
 import {
+  AUDIENCE_HINT,
   FREE_CHECK_AUTHORIZATION,
   FREE_CHECK_LABELS,
   OFFER_EMAIL,
+  emptyOptionalContext,
+  optionalContextPayload,
   submitOffer,
   validEmail,
+  type OptionalContextValues,
 } from "@/lib/offer";
 
 type Fields = {
@@ -14,13 +19,22 @@ type Fields = {
   email: string;
   website: string;
   businessType: string;
+  audience: string;
   goal: string;
-};
+} & OptionalContextValues;
 
-type Errors = Partial<Record<keyof Fields | "authorized", string>>;
+type Errors = Partial<Record<"name" | "email" | "website" | "businessType" | "audience" | "goal" | "authorized", string>>;
 type Status = { kind: "idle" } | { kind: "invalid" } | { kind: "success" } | { kind: "error"; mailto: string };
 
-const empty: Fields = { name: "", email: "", website: "", businessType: "", goal: "" };
+const empty: Fields = {
+  name: "",
+  email: "",
+  website: "",
+  businessType: "",
+  audience: "",
+  goal: "",
+  ...emptyOptionalContext,
+};
 const SUBJECT = "Free Website Check request \u2014 10Point Studios";
 
 function validate(fields: Fields, authorized: boolean): Errors {
@@ -30,26 +44,39 @@ function validate(fields: Fields, authorized: boolean): Errors {
   else if (!validEmail(fields.email)) errors.email = "Enter a valid email.";
   if (!fields.website.trim()) errors.website = "Enter your website URL.";
   if (!fields.businessType.trim()) errors.businessType = "Enter your business type.";
+  if (!fields.audience.trim()) errors.audience = "Tell us who the site is for.";
   if (!fields.goal.trim()) errors.goal = "Tell us your biggest goal for the site.";
   if (!authorized) errors.authorized = "Check this box to send your request.";
   return errors;
+}
+
+function describedBy(id: string, hint: boolean, error?: string) {
+  const ids = [hint ? `${id}-hint` : "", error ? `${id}-error` : ""].filter(Boolean);
+  return ids.length > 0 ? ids.join(" ") : undefined;
 }
 
 function Field({
   id,
   label,
   error,
+  hint,
   children,
 }: {
   id: string;
   label: string;
   error?: string;
+  hint?: string;
   children: ReactNode;
 }) {
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
       {children}
+      {hint ? (
+        <p className="field-hint" id={`${id}-hint`}>
+          {hint}
+        </p>
+      ) : null}
       {error ? (
         <p className="field-error" id={`${id}-error`}>
           {error}
@@ -86,7 +113,9 @@ export function WebsiteCheckForm() {
       Email: fields.email.trim(),
       "Website URL": fields.website.trim(),
       "Business type": fields.businessType.trim(),
+      [FREE_CHECK_LABELS.audience]: fields.audience.trim(),
       [FREE_CHECK_LABELS.goal]: fields.goal.trim(),
+      ...optionalContextPayload(fields),
       Authorization: FREE_CHECK_AUTHORIZATION,
       Confirmed: "yes",
     };
@@ -183,6 +212,18 @@ export function WebsiteCheckForm() {
           onChange={(event) => set("businessType", event.target.value)}
         />
       </Field>
+      <Field id="check-audience" label={FREE_CHECK_LABELS.audience} error={errors.audience} hint={AUDIENCE_HINT}>
+        <input
+          id="check-audience"
+          name="audience"
+          type="text"
+          required
+          value={fields.audience}
+          aria-invalid={errors.audience ? true : undefined}
+          aria-describedby={describedBy("check-audience", true, errors.audience)}
+          onChange={(event) => set("audience", event.target.value)}
+        />
+      </Field>
       <Field id="check-goal" label={FREE_CHECK_LABELS.goal} error={errors.goal}>
         <textarea
           id="check-goal"
@@ -194,6 +235,7 @@ export function WebsiteCheckForm() {
           onChange={(event) => set("goal", event.target.value)}
         />
       </Field>
+      <OptionalContextFields idPrefix="check" values={fields} onChange={(key, value) => set(key, value)} />
       <div className="field check-field">
         <label className="check-label" htmlFor="check-authorized">
           <input

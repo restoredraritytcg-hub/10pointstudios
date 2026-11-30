@@ -258,7 +258,7 @@ export const trueNorth = {
   steps: [
     {
       title: "Request your Free Website Check.",
-      body: "Share your name, email, website URL, business type, and your biggest goal for the site.",
+      body: "Share your name, email, website URL, business type, who the site is for, and your biggest goal for the site. The other questions are optional.",
     },
     {
       title: "Get your 1-page report.",

@@ -290,6 +290,65 @@ article.work-card .work-shot {
   color: var(--light);
 }
 
+.field textarea.short {
+  min-height: 72px;
+}
+
+.field-hint {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.optional-set {
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  margin: 0;
+  min-width: 0;
+  padding: 12px 14px;
+}
+
+.optional-set > summary {
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 560;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+.optional-set > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.optional-set fieldset {
+  border: 0;
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.sr-only {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.check-route {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
 .check-field {
   gap: 8px;
 }
