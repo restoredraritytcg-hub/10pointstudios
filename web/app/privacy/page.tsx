@@ -7,7 +7,7 @@ const path = "/privacy/";
 
 const title = "Privacy | 10Point Studios";
 const description =
-  "How 10Point Studios uses information you send through the contact form and the free Website Check form.";
+  "How 10Point Studios uses information you send through the contact form, the free Website Check form, and the True North Audit order form.";
 
 export const metadata = pageMeta({
   title,
@@ -29,10 +29,7 @@ export default function PrivacyPage() {
       />
 
       <Section>
-        <p>
-          Last updated: 27 November 2026. This wording should be reviewed by counsel (Leroy)
-          before it is treated as final.
-        </p>
+        <p>Last updated: 30 November 2026.</p>
 
         <h2>Who we are</h2>
         <p>
@@ -49,8 +46,12 @@ export default function PrivacyPage() {
             need, and a short message about the project, plus the authorization checkbox.
           </li>
           <li>
-            <strong>Free Website Check form:</strong> your name, email address, website address,
-            a short note about your business, and the authorization checkbox.
+            <strong>Free Website Check form:</strong> your name, email address, website URL,
+            business type, your biggest goal for the site, and the authorization checkbox.
+          </li>
+          <li>
+            <strong>True North Audit order form:</strong> your name, email address, website URL,
+            and the authorization checkbox.
           </li>
         </ul>
         <p>
@@ -61,7 +62,7 @@ export default function PrivacyPage() {
         <h2>How that information is handled</h2>
         <ul>
           <li>
-            Both forms are sent through FormSubmit to the studio inbox at {STUDIO_EMAIL}. A
+            These forms are sent through FormSubmit to the studio inbox at {STUDIO_EMAIL}. A
             copy is also sent to restoredraritytcg@gmail.com.
           </li>
           <li>

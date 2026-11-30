@@ -186,9 +186,8 @@ export const about = {
 } as const;
 
 export const websiteCheckSlot = {
-  eyebrow: "Website Check",
   title: "How does your website score?",
-  body: "Get a Free Website Check: a 1-page report with your score out of 10 and your top 3 fixes, delivered within 2 business days. Want the full picture? The True North Audit covers clarity, UX, performance, SEO and 3 local competitors, and the fee is 100% credited toward your build.",
+  body: "Get a Free Website Check: a 1-page report with your score out of 10 and your top 3 fixes, delivered within 2 business days. Want the full picture? The True North Audit covers clarity, UX, performance, SEO and 3 local competitors, and the fee is 100% credited toward a 10Point website or app build signed within 60 days of audit delivery.",
   button: "Get my free check",
   link: "Explore the True North Audit →",
 } as const;
@@ -215,7 +214,7 @@ export const contactCopy = {
   error:
     "That didn’t send. Try again, or email us at contact@10pointstudios.com.",
   authorization:
-    "I own this website or am authorized by its owner to request this check.",
+    "I own this website, or I am authorized by its owner to request this check.",
   authorizationError:
     "Please confirm you own this website or are authorized to request this check.",
 } as const;

@@ -309,6 +309,16 @@ article.work-card .work-shot {
   flex: none;
 }
 
+.check-label span {
+  flex: 1;
+  min-width: 0;
+}
+
+button.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .table-wrap {
   overflow-x: auto;
   margin: 8px 0 20px;

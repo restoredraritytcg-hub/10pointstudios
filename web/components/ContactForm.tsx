@@ -3,7 +3,8 @@
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { contactCopy } from "@/lib/content";
 import { leadSource } from "@/lib/lead-source";
-import { CONTACT_CC, CONTACT_ENDPOINT, STUDIO_EMAIL, inquiryMailto } from "@/lib/site";
+import { inquiryMailto } from "@/lib/inquiry-mailto";
+import { CONTACT_CC, CONTACT_ENDPOINT, STUDIO_EMAIL } from "@/lib/site";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const WEBSITE_CHECK = "A free Website Check";

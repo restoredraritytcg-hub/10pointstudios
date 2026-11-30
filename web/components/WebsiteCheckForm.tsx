@@ -1,34 +1,37 @@
 "use client";
 
 import { useId, useState, type FormEvent, type ReactNode } from "react";
-import { contactCopy } from "@/lib/content";
-import { leadSource } from "@/lib/lead-source";
-import { CONTACT_CC, CONTACT_ENDPOINT, STUDIO_EMAIL, inquiryMailto } from "@/lib/site";
+import {
+  FREE_CHECK_AUTHORIZATION,
+  FREE_CHECK_LABELS,
+  OFFER_EMAIL,
+  submitOffer,
+  validEmail,
+} from "@/lib/offer";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const NEED = "A free Website Check";
+type Fields = {
+  name: string;
+  email: string;
+  website: string;
+  businessType: string;
+  goal: string;
+};
 
-type Fields = { name: string; email: string; website: string; message: string };
 type Errors = Partial<Record<keyof Fields | "authorized", string>>;
-type Status =
-  | { kind: "idle" }
-  | { kind: "invalid" }
-  | { kind: "success" }
-  | { kind: "error" };
+type Status = { kind: "idle" } | { kind: "invalid" } | { kind: "success" } | { kind: "error"; mailto: string };
 
-const empty: Fields = { name: "", email: "", website: "", message: "" };
+const empty: Fields = { name: "", email: "", website: "", businessType: "", goal: "" };
+const SUBJECT = "Free Website Check request \u2014 10Point Studios";
 
 function validate(fields: Fields, authorized: boolean): Errors {
   const errors: Errors = {};
   if (!fields.name.trim()) errors.name = "Enter your name.";
   if (!fields.email.trim()) errors.email = "Enter your email.";
-  else if (!EMAIL_PATTERN.test(fields.email.trim())) errors.email = "Enter a valid email.";
-  if (!fields.website.trim()) errors.website = "Enter your website.";
-  if (!fields.message.trim()) errors.message = "Tell us a little about your business.";
-  else if (fields.message.trim().length < 10) {
-    errors.message = "Add a few more words about your business.";
-  }
-  if (!authorized) errors.authorized = contactCopy.authorizationError;
+  else if (!validEmail(fields.email)) errors.email = "Enter a valid email.";
+  if (!fields.website.trim()) errors.website = "Enter your website URL.";
+  if (!fields.businessType.trim()) errors.businessType = "Enter your business type.";
+  if (!fields.goal.trim()) errors.goal = "Tell us your biggest goal for the site.";
+  if (!authorized) errors.authorized = "Check this box to send your request.";
   return errors;
 }
 
@@ -56,12 +59,6 @@ function Field({
   );
 }
 
-function accepted(data: { success?: unknown; message?: unknown }) {
-  if (String(data.success) === "true") return true;
-  const message = String(data.message ?? "").toLowerCase();
-  return message.includes("activation") || message.includes("activate form");
-}
-
 export function WebsiteCheckForm() {
   const [fields, setFields] = useState<Fields>(empty);
   const [authorized, setAuthorized] = useState(false);
@@ -79,99 +76,48 @@ export function WebsiteCheckForm() {
     event.preventDefault();
     const nextErrors = validate(fields, authorized);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
+    if (!authorized || Object.keys(nextErrors).length > 0) {
       setStatus({ kind: "invalid" });
       return;
     }
-    // The honeypot value is sent to FormSubmit as _honey, which silently drops
-    // filled submissions. The visitor (or bot) still sees the normal success state.
 
-    const draft = inquiryMailto({
-      name: fields.name,
-      email: fields.email,
-      need: NEED,
-      message: fields.message,
-      website: fields.website,
-      authorized,
-    });
-    if (!CONTACT_ENDPOINT) {
-      window.location.href = draft;
-      setStatus({ kind: "error" });
-      return;
-    }
+    const payload = {
+      Name: fields.name.trim(),
+      Email: fields.email.trim(),
+      "Website URL": fields.website.trim(),
+      "Business type": fields.businessType.trim(),
+      [FREE_CHECK_LABELS.goal]: fields.goal.trim(),
+      Authorization: FREE_CHECK_AUTHORIZATION,
+      Confirmed: "yes",
+    };
 
     setSending(true);
     setStatus({ kind: "idle" });
-    try {
-      const response = await fetch(CONTACT_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: fields.name.trim(),
-          email: fields.email.trim(),
-          website: fields.website.trim(),
-          need: NEED,
-          message: fields.message.trim(),
-          authorization: contactCopy.authorization,
-          authorized: "yes",
-          _subject: "Free Website Check request \u2014 10Point Studios",
-          _template: "table",
-          _captcha: "true",
-          _honey: honey,
-          ...(CONTACT_CC ? { _cc: CONTACT_CC } : {}),
-          _replyto: fields.email.trim(),
-          ...leadSource(),
-        }),
-      });
-      const data = (await response.json().catch(() => null)) as {
-        success?: unknown;
-        message?: unknown;
-      } | null;
-      if (!response.ok || !data || !accepted(data)) {
-        throw new Error("rejected");
-      }
+    const result = await submitOffer(payload, SUBJECT, honey, fields.email.trim());
+    setSending(false);
+    if (result.ok) {
       setFields(empty);
       setAuthorized(false);
       setErrors({});
       setStatus({ kind: "success" });
       window.location.assign("/thanks/");
-    } catch {
-      setStatus({ kind: "error" });
-    } finally {
-      setSending(false);
+      return;
     }
+    if (result.reason === "missing") {
+      window.location.href = result.mailto;
+    }
+    setStatus({ kind: "error", mailto: result.mailto });
   }
 
   const statusText =
     status.kind === "invalid"
       ? "Check the highlighted fields."
       : status.kind === "success"
-        ? contactCopy.success
-        : status.kind === "error"
-          ? contactCopy.error
-          : "";
-
-  const mailto = inquiryMailto({
-    name: fields.name,
-    email: fields.email,
-    need: NEED,
-    message: fields.message,
-    website: fields.website,
-    authorized,
-  });
+        ? "Thanks, your message is in. We\u2019ll reply within 1 business day."
+        : "";
 
   return (
-    <form
-      className="form glass-dark reveal"
-      id="free-check-form"
-      action="#"
-      method="post"
-      noValidate
-      onSubmit={onSubmit}
-    >
+    <form className="form glass-dark reveal" action="#" method="post" noValidate onSubmit={onSubmit}>
       <div className="hp" aria-hidden="true">
         <label htmlFor="check-company">Company</label>
         <input
@@ -184,13 +130,12 @@ export function WebsiteCheckForm() {
           onChange={(event) => setHoney(event.target.value)}
         />
       </div>
-      <Field id="check-name" label="Name" error={errors.name}>
+      <Field id="check-name" label={FREE_CHECK_LABELS.name} error={errors.name}>
         <input
           id="check-name"
           name="name"
           type="text"
           autoComplete="name"
-          placeholder="Your name"
           required
           value={fields.name}
           aria-invalid={errors.name ? true : undefined}
@@ -198,13 +143,12 @@ export function WebsiteCheckForm() {
           onChange={(event) => set("name", event.target.value)}
         />
       </Field>
-      <Field id="check-email" label="Email" error={errors.email}>
+      <Field id="check-email" label={FREE_CHECK_LABELS.email} error={errors.email}>
         <input
           id="check-email"
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="you@company.com"
           required
           value={fields.email}
           aria-invalid={errors.email ? true : undefined}
@@ -212,14 +156,13 @@ export function WebsiteCheckForm() {
           onChange={(event) => set("email", event.target.value)}
         />
       </Field>
-      <Field id="check-website" label="Website" error={errors.website}>
+      <Field id="check-website" label={FREE_CHECK_LABELS.website} error={errors.website}>
         <input
           id="check-website"
           name="website"
-          type="url"
+          type="text"
           inputMode="url"
           autoComplete="url"
-          placeholder="https://"
           required
           value={fields.website}
           aria-invalid={errors.website ? true : undefined}
@@ -227,16 +170,28 @@ export function WebsiteCheckForm() {
           onChange={(event) => set("website", event.target.value)}
         />
       </Field>
-      <Field id="check-message" label="About your business" error={errors.message}>
-        <textarea
-          id="check-message"
-          name="message"
-          placeholder="A little about your business."
+      <Field id="check-business-type" label={FREE_CHECK_LABELS.businessType} error={errors.businessType}>
+        <input
+          id="check-business-type"
+          name="business_type"
+          type="text"
+          autoComplete="organization"
           required
-          value={fields.message}
-          aria-invalid={errors.message ? true : undefined}
-          aria-describedby={errors.message ? "check-message-error" : undefined}
-          onChange={(event) => set("message", event.target.value)}
+          value={fields.businessType}
+          aria-invalid={errors.businessType ? true : undefined}
+          aria-describedby={errors.businessType ? "check-business-type-error" : undefined}
+          onChange={(event) => set("businessType", event.target.value)}
+        />
+      </Field>
+      <Field id="check-goal" label={FREE_CHECK_LABELS.goal} error={errors.goal}>
+        <textarea
+          id="check-goal"
+          name="goal"
+          required
+          value={fields.goal}
+          aria-invalid={errors.goal ? true : undefined}
+          aria-describedby={errors.goal ? "check-goal-error" : undefined}
+          onChange={(event) => set("goal", event.target.value)}
         />
       </Field>
       <div className="field check-field">
@@ -251,7 +206,7 @@ export function WebsiteCheckForm() {
             aria-describedby={errors.authorized ? "check-authorized-error" : undefined}
             onChange={(event) => setAuthorized(event.target.checked)}
           />
-          <span>{contactCopy.authorization}</span>
+          <span>{FREE_CHECK_AUTHORIZATION}</span>
         </label>
         {errors.authorized ? (
           <p className="field-error" id="check-authorized-error">
@@ -259,15 +214,14 @@ export function WebsiteCheckForm() {
           </p>
         ) : null}
       </div>
-      <button className="btn btn-accent btn-lg" type="submit" disabled={sending}>
+      <button className="btn btn-accent btn-lg" type="submit" disabled={sending || !authorized}>
         {sending ? "Sending\u2026" : "Get my Free Website Check"}
       </button>
-      <p className="form-help">{contactCopy.help}</p>
-      <p className={statusText ? "form-status is-set" : "form-status"} id={statusId} role="status">
+      <p className="form-help">We reply within 1 business day. Your details are only used to reply to you.</p>
+      <p className={status.kind === "idle" ? "form-status" : "form-status is-set"} id={statusId} role="status">
         {status.kind === "error" ? (
           <>
-            That didn{"\u2019"}t send. Try again, or email us at{" "}
-            <a href={mailto}>{STUDIO_EMAIL}</a>.
+            That didn{"\u2019"}t send. Try again, or email us at <a href={status.mailto}>{OFFER_EMAIL}</a>.
           </>
         ) : (
           statusText
