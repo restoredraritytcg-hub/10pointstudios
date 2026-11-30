@@ -2,7 +2,7 @@ export const SITE_URL = "https://10pointstudios.com";
 
 export const STUDIO_ID = `${SITE_URL}/#studio`;
 
-export const STUDIO_EMAIL = "10pointstudios@protonmail.com";
+export const STUDIO_EMAIL = "contact@10pointstudios.com";
 
 /**
  * Hidden FormSubmit CC. Not rendered as page text, but it is in the public JS

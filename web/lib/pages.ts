@@ -30,7 +30,7 @@ export const servicePages = {
     faqs: [
       {
         q: "Are your websites affordable?",
-        a: "Yes. 10Point Studios is built to give small businesses, creators and hobbyists an enterprise-quality website at a price that fits a small-business budget, and managed maintenance is a low monthly fee. Want to see where your current site stands first? Start with a free Website Check.",
+        a: "Yes. 10Point Studios is built to give small businesses, creators and hobbyists an enterprise-quality website at a price that fits a small-business budget. Managed maintenance is a low monthly fee. Want to see where your current site stands first? Start with a free Website Check.",
       },
     ],
     included: [
@@ -274,7 +274,7 @@ export const trueNorth = {
   ],
   whyTitle: "Why 10Point Studios",
   why: "10Point Studios designs and builds modern websites and apps, and keeps them running with managed maintenance. Founder Scott Shipley has built apps for Meta, Disney and Under Armour, and has run major projects for Standard Chartered Bank, Nike and Blue Cross Blue Shield. Every audit gets the same enterprise-level standard: clear, intuitive and built to a 10.",
-  where: "Based in Conroe, Texas, working with clients remotely. We reply within 1 business day at 10pointstudios@protonmail.com.",
+  where: "Based in Conroe, Texas, working with clients remotely. We reply within 1 business day at contact@10pointstudios.com.",
   faqs: [
     {
       q: "Is the free check really free?",
@@ -308,7 +308,7 @@ export const trueNorth = {
   competitorFaqNote: "Competitor comparisons use public pages only and never include a security review.",
   finalTitle: "Every good build starts with knowing where you stand.",
   finalBody: "Get your Free Website Check: one page, one score, your top 3 fixes, within 2 business days.",
-  questions: "Questions? Email 10pointstudios@protonmail.com. We reply within 1 business day.",
+  questions: "Questions? Email contact@10pointstudios.com. We reply within 1 business day.",
   acknowledgment:
     "By ordering, you confirm that you own or are authorized to approve review of the website(s) listed, and you authorize 10Point Studios to perform a passive, non-invasive review of their publicly visible content, performance and security settings. Findings are a point-in-time snapshot and recommendations, not a guarantee of security, rankings or results. We keep your report confidential.",
   formIntro: "Send us your website and a little about your business.",
