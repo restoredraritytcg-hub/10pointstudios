@@ -20,7 +20,7 @@ export function inquiryMailto(fields: {
     `Need: ${fields.need}`,
     fields.website?.trim() ? `Website: ${fields.website.trim()}` : "",
     fields.authorized
-      ? "Authorization: I own this website or am authorized by its owner to request this check. Checked: yes"
+      ? "Authorization: I own this website, or I am authorized by its owner to request this check. Checked: yes"
       : "",
     "",
     fields.message.trim(),

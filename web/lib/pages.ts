@@ -31,7 +31,7 @@ export const servicePages = {
     faqs: [
       {
         q: "Are your websites affordable?",
-        a: "Yes. 10Point Studios is built to give small businesses, creators and hobbyists an enterprise-quality website at a price that fits a small-business budget, and managed maintenance is a low monthly fee. Want to see where your current site stands first? Start with a free Website Check.",
+        a: "Yes. 10Point Studios is built to give small businesses, creators and hobbyists an enterprise-quality website at a price that fits a small-business budget. Managed maintenance is a low monthly fee. Want to see where your current site stands first? Start with a free Website Check.",
       },
     ],
     included: [

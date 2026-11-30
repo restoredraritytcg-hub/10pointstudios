@@ -212,9 +212,9 @@ export const contactCopy = {
   help: "We reply within 1 business day. Your details are only used to reply to you.",
   success: "Thanks, your message is in. We’ll reply within 1 business day.",
   error:
-    "That didn’t send. Try again, or email us at 10pointstudios@protonmail.com.",
+    "That didn’t send. Try again, or email us at contact@10pointstudios.com.",
   authorization:
-    "I own this website or am authorized by its owner to request this check.",
+    "I own this website, or I am authorized by its owner to request this check.",
   authorizationError:
     "Please confirm you own this website or are authorized to request this check.",
 } as const;
