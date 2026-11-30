@@ -1,4 +1,5 @@
 import { leadSource } from "@/lib/lead-source";
+import { FORMSUBMIT_ALIAS } from "@/lib/site";
 
 /** Public address for this offer. The shared studio footer is unchanged. */
 export const OFFER_EMAIL = "contact@10pointstudios.com";
@@ -9,8 +10,8 @@ export const OFFER_EMAIL = "contact@10pointstudios.com";
  */
 const CONTACT_CC = (process.env.NEXT_PUBLIC_CONTACT_CC ?? "restoredraritytcg@gmail.com").trim();
 
-/** These two forms post here. The sitewide contact form keeps CONTACT_ENDPOINT. */
-const OFFER_ENDPOINT = `https://formsubmit.co/ajax/${OFFER_EMAIL}`;
+/** These two forms post to the same activated alias. The sitewide contact form keeps CONTACT_ENDPOINT. */
+const OFFER_ENDPOINT = `https://formsubmit.co/ajax/${FORMSUBMIT_ALIAS}`;
 
 export const FREE_CHECK_AUTHORIZATION =
   "I own this website, or I am authorized by its owner to request this check.";
@@ -45,8 +46,8 @@ function accepted(data: { success?: unknown; message?: unknown }) {
 }
 
 /**
- * Posts these offer forms to FormSubmit at contact@. Returns a mailto draft
- * for the same address when the request fails.
+ * Posts these offer forms to the activated FormSubmit alias. Returns a mailto
+ * draft for OFFER_EMAIL when the request fails.
  * Callers must refuse to call this until the required authorization box is checked.
  */
 export type OfferResult =

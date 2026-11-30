@@ -5,6 +5,12 @@ export const STUDIO_ID = `${SITE_URL}/#studio`;
 export const STUDIO_EMAIL = "contact@10pointstudios.com";
 
 /**
+ * Activated FormSubmit alias for the studio inbox. Visitors still see
+ * STUDIO_EMAIL; contact@ was never activated, so submissions post here.
+ */
+export const FORMSUBMIT_ALIAS = "fc080f1d22f5a74075e4c10df3e30d30";
+
+/**
  * Hidden FormSubmit CC. Not rendered as page text, but it is in the public JS
  * bundle because FormSubmit only accepts _cc from the submitted form.
  * Override with NEXT_PUBLIC_CONTACT_CC at build time. Set it to an empty string
@@ -12,12 +18,12 @@ export const STUDIO_EMAIL = "contact@10pointstudios.com";
  */
 export const CONTACT_CC = (process.env.NEXT_PUBLIC_CONTACT_CC ?? "restoredraritytcg@gmail.com").trim();
 
-/** Public, keyless FormSubmit AJAX endpoint (the studio address is printed on the site). */
-export const DEFAULT_CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${STUDIO_EMAIL}`;
+/** Public, keyless FormSubmit AJAX endpoint for the activated alias. */
+export const DEFAULT_CONTACT_ENDPOINT = `https://formsubmit.co/ajax/${FORMSUBMIT_ALIAS}`;
 
 /**
- * Build-time override from NEXT_PUBLIC_CONTACT_ENDPOINT (for example the FormSubmit
- * random-string alias). Public URL, not a secret. Env files are not committed.
+ * Build-time override from NEXT_PUBLIC_CONTACT_ENDPOINT. Public URL, not a secret.
+ * Unset uses DEFAULT_CONTACT_ENDPOINT. Env files are not committed.
  */
 export const CONTACT_ENDPOINT = (process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || DEFAULT_CONTACT_ENDPOINT).trim();
 
