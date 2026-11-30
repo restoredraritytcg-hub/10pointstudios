@@ -233,15 +233,14 @@ export default function HomePage() {
           <div className="wrap">
             <div className="cta-band reveal">
               <div>
-                <p className="kicker">{websiteCheckSlot.eyebrow}</p>
                 <h2>{websiteCheckSlot.title}</h2>
                 <p>{websiteCheckSlot.body}</p>
               </div>
               <div className="cta-actions">
-                <a className="btn btn-accent btn-lg" href="/website-check/">
+                <a className="btn btn-accent btn-lg" href="/website-check/#free-check-form">
                   {websiteCheckSlot.button}
                 </a>
-                <a className="text-link" href="/website-check/">
+                <a className="text-link" href="/website-check/#true-north">
                   {websiteCheckSlot.link}
                 </a>
               </div>

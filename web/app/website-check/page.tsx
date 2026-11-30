@@ -1,10 +1,10 @@
 import { PageShell } from "@/components/SiteChrome";
 import { PageHero, Section } from "@/components/InnerPages";
+import { TrueNorthOrderForm } from "@/components/TrueNorthOrderForm";
 import { WebsiteCheckForm } from "@/components/WebsiteCheckForm";
 import { pageMeta } from "@/lib/meta";
 import { servicePages, trueNorth } from "@/lib/pages";
 import { serviceGraph } from "@/lib/schema";
-import { STUDIO_EMAIL } from "@/lib/site";
 
 const page = servicePages["website-check"];
 
@@ -18,6 +18,30 @@ export const metadata = pageMeta({
   description: page.description,
   path: page.path,
 });
+
+function EmailText({ text }: { text: string }) {
+  const email = trueNorth.contactEmail;
+  const index = text.indexOf(email);
+  if (index === -1) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, index)}
+      <a href={`mailto:${email}`}>{email}</a>
+      {text.slice(index + email.length)}
+    </>
+  );
+}
+
+function CompareCell({ value }: { value: string }) {
+  const lead = "Lead section:";
+  if (!value.startsWith(lead)) return value;
+  return (
+    <>
+      <strong>{lead}</strong>
+      {value.slice(lead.length)}
+    </>
+  );
+}
 
 export default function WebsiteCheckPage() {
   return (
@@ -40,7 +64,9 @@ export default function WebsiteCheckPage() {
           <a className="btn btn-accent btn-lg" href="#free-check-form">
             {trueNorth.primary}
           </a>
-          <p className="form-help">{trueNorth.noObligation}</p>
+          <p className="form-help">
+            <em>{trueNorth.noObligation}</em>
+          </p>
         </div>
       </Section>
 
@@ -54,7 +80,7 @@ export default function WebsiteCheckPage() {
         <p>{trueNorth.problemClose}</p>
       </Section>
 
-      <Section>
+      <Section id="true-north">
         <h2>Two ways to start</h2>
         <div className="table-wrap">
           <table className="compare-table">
@@ -73,23 +99,26 @@ export default function WebsiteCheckPage() {
                 <tr key={row.label}>
                   <th scope="row">{row.label}</th>
                   <td>{row.free}</td>
-                  <td>{row.audit}</td>
+                  <td>
+                    <CompareCell value={row.audit} />
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p>{trueNorth.creditNote}</p>
-        <p>{trueNorth.competitorNote}</p>
       </Section>
 
       <Section>
         <h2>{trueNorth.howItWorksTitle}</h2>
         <ol className="steps">
           {trueNorth.steps.map((step, index) => (
-            <li className="reveal" key={step}>
+            <li className="reveal" key={step.title}>
               <span className="step-index">{String(index + 1).padStart(2, "0")}</span>
-              <p>{step}</p>
+              <p>
+                <strong>{step.title}</strong> {step.body}
+              </p>
             </li>
           ))}
         </ol>
@@ -116,8 +145,7 @@ export default function WebsiteCheckPage() {
         <h2>{trueNorth.whyTitle}</h2>
         <p className="about-body">{trueNorth.why}</p>
         <p>
-          Based in Conroe, Texas, working with clients remotely. We reply within 1 business day at{" "}
-          <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>.
+          <EmailText text={trueNorth.where} />
         </p>
       </Section>
 
@@ -131,22 +159,21 @@ export default function WebsiteCheckPage() {
             </div>
           ))}
         </dl>
-        <p>{trueNorth.competitorFaqNote}</p>
       </Section>
 
       <Section dark id="true-north-order">
-        <h2>True North Audit authorization</h2>
-        <p>{trueNorth.acknowledgment}</p>
+        <h2>Order the True North Audit</h2>
+        <TrueNorthOrderForm />
       </Section>
 
-      <Section dark id="request">
+      <Section dark id="free-check-form">
         <h2>{trueNorth.finalTitle}</h2>
         <p>{trueNorth.finalBody}</p>
-        <p>{trueNorth.formIntro}</p>
         <WebsiteCheckForm />
         <p className="form-alt">
-          {trueNorth.questions.split("Email ")[0]}
-          Email <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>. We reply within 1 business day.
+          <em>
+            <EmailText text={trueNorth.questions} />
+          </em>
         </p>
       </Section>
     </PageShell>

@@ -1,4 +1,5 @@
 import { about, capabilities, process, work } from "@/lib/content";
+import { OFFER_EMAIL } from "@/lib/offer";
 
 export type CaseSlug =
   | "ph-restoration-labs"
@@ -202,15 +203,16 @@ export const trueNorth = {
     "Start with a Free Website Check: one page, one score out of 10, your top 3 fixes, delivered within 2 business days. When you want the full picture, the True North Audit shows how clear and intuitive your site is, how it performs, and how it compares with your competitors. The fee is 100% credited toward your build.",
   primary: "Get my Free Website Check",
   noObligation: "Free, with no obligation.",
-  problemTitle: "Visitors decide in seconds. Most websites don\u2019t give them a reason to stay.",
+  contactEmail: OFFER_EMAIL,
+  problemTitle: "Visitors decide in seconds. Most websites don't give them a reason to stay.",
   problems: [
-    "People can\u2019t tell right away what you do, who it\u2019s for, or what to do next.",
+    "People can't tell right away what you do, who it's for, or what to do next.",
     "Navigation that makes sense to you confuses everyone else.",
     "Pages that are slow or awkward on a phone.",
     "Competitors nearby who look sharper and are easier to choose.",
     "Basic security housekeeping, like SSL and an up-to-date platform, that may not have been checked since launch.",
   ],
-  problemClose: "You don\u2019t need more guesses. You need a clear read on where you stand and a plan for where you\u2019re going.",
+  problemClose: "You don't need more guesses. You need a clear read on where you stand and a plan for where you're going.",
   columns: ["Free Website Check", "True North Audit"] as const,
   rows: [
     { label: "Best for", free: "A fast, honest snapshot", audit: "The full picture before you invest in a new site" },
@@ -221,7 +223,7 @@ export const trueNorth = {
     },
     {
       label: "Clarity & UX",
-      free: "5-second snapshot: is it clear what you do, who it\u2019s for and what to do next? Is navigation obvious?",
+      free: "5-second snapshot: is it clear what you do, who it's for and what to do next? Is navigation obvious?",
       audit:
         "Lead section: full UX/UI assessment covering navigation, layout, visual hierarchy, mobile usability and accessibility basics, plus message clarity: value proposition, audience, CTAs and trust signals",
     },
@@ -235,13 +237,14 @@ export const trueNorth = {
     {
       label: "Competitors",
       free: "Not included",
-      audit: "3 local competitors, picked together with you, compared side by side, including UX and messaging",
+      audit:
+        "3 local competitors, picked together with you, compared side by side, including UX and messaging. No security review of competitor sites.",
     },
     {
       label: "Security",
-      free: "Passive basics from public information: SSL certificate, visible platform version, and security headers",
+      free: "Public basics only: SSL certificate, any platform or version the site already shows, and security headers",
       audit:
-        "Passive, non-invasive review of your site\u2019s public-facing security settings, with your written authorization. Not a penetration test.",
+        "Passive review of what your site already shows the public, with your written authorization. Not a penetration test.",
     },
     {
       label: "You receive",
@@ -250,47 +253,60 @@ export const trueNorth = {
     },
     { label: "Delivered", free: "Within 2 business days", audit: "Within 7 business days" },
   ],
-  creditNote:
-    "*Credited in full toward a 10Point Studios website or app build signed within 60 days of audit delivery.",
-  competitorNote: "Competitor comparisons use public pages only and never include a security review.",
+  creditNote: "*100% credited toward a 10Point website or app build signed within 60 days of audit delivery.",
   howItWorksTitle: "How it works",
   steps: [
-    "Request your Free Website Check. Send us your website and a little about your business.",
-    "Get your 1-page report. Within 2 business days you receive your score out of 10 and your top 3 fixes.",
-    "Go deeper with the True North Audit. Choose 3 local competitors together with us, and sign a short authorization for the passive security review.",
-    "Get your roadmap. Within 7 business days you receive the full report and a prioritized action plan, and we walk you through both on a 30-minute call.",
-    "Build when you\u2019re ready. Sign a 10Point website or app build within 60 days of audit delivery and your audit fee is 100% credited toward it.",
+    {
+      title: "Request your Free Website Check.",
+      body: "Share your name, email, website URL, business type, and your biggest goal for the site.",
+    },
+    {
+      title: "Get your 1-page report.",
+      body: "Within 2 business days you receive your score out of 10 and your top 3 fixes.",
+    },
+    {
+      title: "Go deeper with the True North Audit.",
+      body: "Choose 3 local competitors together with us, and sign a short written authorization for the passive security review of your site only.",
+    },
+    {
+      title: "Get your roadmap.",
+      body: "Within 7 business days you receive the full report and a prioritized action plan, and we walk you through both on a 30-minute call.",
+    },
+    {
+      title: "Build when you're ready.",
+      body: "Sign a 10Point website or app build within 60 days of audit delivery and your audit fee is 100% credited toward it.",
+    },
   ],
   creditTitle: "Your audit counts toward your build",
-  creditLead: "The True North Audit isn\u2019t an extra cost. It\u2019s the first step of your build.",
+  creditLead: "The True North Audit isn't an extra cost. It's the first step of your build.",
   creditBody:
-    "The audit is a one-time fee. If you sign a 10Point Studios website or app build within 60 days of audit delivery, we credit the full fee toward the total cost of your project. Your build starts from a plan grounded in research, not a blank page.",
-  whoTitle: "Who it\u2019s for",
+    "The audit is a one-time fee. If you sign a 10Point website or app build within 60 days of audit delivery, we credit the full fee toward the total cost of your project. Your build starts from a plan grounded in research, not a blank page.",
+  whoTitle: "Who it's for",
   who: [
     "Business owners whose website feels dated, confusing or slow.",
     "Teams planning a redesign who want facts before setting a budget.",
     "Local businesses losing ground to nearby competitors online.",
-    "Anyone who isn\u2019t sure their site clearly explains what they do and why to choose them.",
+    "Anyone who isn't sure their site clearly explains what they do and why to choose them.",
   ],
   whyTitle: "Why 10Point Studios",
   why: "10Point Studios designs and builds modern websites and apps, and keeps them running with managed maintenance. Founder Scott Shipley has built apps for Meta, Disney and Under Armour, and has run major projects for Standard Chartered Bank, Nike and Blue Cross Blue Shield. Every audit gets the same enterprise-level standard: clear, intuitive and built to a 10.",
-  where: "Based in Conroe, Texas, working with clients remotely. We reply within 1 business day at 10pointstudios@protonmail.com.",
+  where: `Based in Conroe, Texas, working with clients remotely. We reply within 1 business day at ${OFFER_EMAIL}.`,
   faqs: [
     {
       q: "Is the free check really free?",
-      a: "Yes. The Free Website Check costs nothing and comes with no obligation. You get a 1-page PDF with your score and top 3 fixes, and it\u2019s yours to keep.",
+      a: "Yes. The Free Website Check costs nothing and comes with no obligation. You get a 1-page PDF with your score and top 3 fixes, and it's yours to keep.",
     },
     {
-      q: "What\u2019s the difference between the free check and the True North Audit?",
-      a: "The free check is a quick snapshot: one score, your top 3 fixes. The True North Audit goes deep. It starts with how clear and intuitive your site is, covers content, performance, SEO, conversion and security, and benchmarks you against 3 local competitors. It ends with a prioritized action plan and a walkthrough call.",
+      q: "What's the difference between the free check and the True North Audit?",
+      a: "The free check is a quick snapshot: one score, your top 3 fixes. The True North Audit goes deep. It starts with how clear and intuitive your site is, then covers content, performance, SEO, conversion, and a passive security review of your own site only. Separately, it compares you with 3 local competitors on clarity, UX, and messaging. Competitor sites are not security-reviewed. It ends with a prioritized action plan and a walkthrough call.",
     },
     {
       q: "Why does the audit focus so much on clarity and UX?",
-      a: "Because that\u2019s where most sites lose people. If visitors can\u2019t quickly tell what you do, who it\u2019s for and what to do next, nothing else matters much. So it\u2019s the first thing we look at.",
+      a: "Because that's where most sites lose people. If visitors can't quickly tell what you do, who it's for and what to do next, nothing else matters much. So it's the first thing we look at.",
     },
     {
       q: "Will the security review affect my website?",
-      a: "It\u2019s designed not to. The review is passive and non-invasive: we only look at what your site already shows to any visitor, such as its SSL certificate, platform versions and security headers. We don\u2019t log in, submit forms, scan ports, or attempt to break in, and the True North review happens only with your written authorization. It isn\u2019t a penetration test or a full security audit, so it can\u2019t guarantee your site is secure. It\u2019s a check of the basics with clear next steps.",
+      a: "It's designed not to change or break your site. We only look at what your site already shows any visitor, such as its SSL certificate, security headers, and any platform or version information the site already makes public. We don't log in, submit forms, scan for hidden files, test logins, or run vulnerability scans or other active tests. Ordinary page requests may still show up in your logs, analytics, or firewall. The True North security review happens only with your written authorization, and it never includes the competitor sites. It isn't a penetration test or a guarantee that your site is secure.",
     },
     {
       q: "How do you choose the competitors?",
@@ -298,20 +314,16 @@ export const trueNorth = {
     },
     {
       q: "How does the credit work?",
-      a: "The True North Audit is a one-time fee. If you sign a 10Point Studios website or app build within 60 days of audit delivery, the full fee is credited toward the total cost of your project.",
+      a: "The True North Audit is a one-time fee. If you sign a 10Point website or app build within 60 days of audit delivery, the full fee is credited toward the total cost of your project.",
     },
     {
       q: "Do I have to build with you afterward?",
       a: "No. Your report and action plan are yours to keep and act on however you choose.",
     },
   ],
-  competitorFaqNote: "Competitor comparisons use public pages only and never include a security review.",
   finalTitle: "Every good build starts with knowing where you stand.",
   finalBody: "Get your Free Website Check: one page, one score, your top 3 fixes, within 2 business days.",
-  questions: "Questions? Email 10pointstudios@protonmail.com. We reply within 1 business day.",
-  acknowledgment:
-    "By ordering, you confirm that you own or are authorized to approve review of the website(s) listed, and you authorize 10Point Studios to perform a passive, non-invasive review of their publicly visible content, performance and security settings. Findings are a point-in-time snapshot and recommendations, not a guarantee of security, rankings or results. We keep your report confidential.",
-  formIntro: "Send us your website and a little about your business.",
+  questions: `Questions? Email ${OFFER_EMAIL}. We reply within 1 business day.`,
 };
 
 export const processSteps = process.steps;
