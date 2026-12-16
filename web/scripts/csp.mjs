@@ -16,6 +16,22 @@ const outDir = path.resolve(here, "../out");
 
 const FORM_ORIGIN = "https://formsubmit.co";
 
+// Cloudflare Web Analytics hosts, from the current docs:
+// https://developers.cloudflare.com/web-analytics/faq/
+// https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/
+// https://developers.cloudflare.com/fundamentals/reference/policies-compliances/content-security-policies/
+//
+// script-src allows the host, not only /beacon.min.js. The FAQ permits that file,
+// and a manual snippet may add ?token=. A host source covers both. The token is
+// not in this repo, so it is not written into the policy.
+// connect-src keeps 'self' for an automatic beacon on a proxied zone
+// (https://<site>/cdn-cgi/rum) and adds https://cloudflareinsights.com for a
+// manual snippet, which posts to https://cloudflareinsights.com/cdn-cgi/rum.
+// This zone is not proxied today, so only a manual snippet can run, and only
+// after Scott supplies the site token.
+const CF_ANALYTICS_SCRIPT = "https://static.cloudflareinsights.com";
+const CF_ANALYTICS_CONNECT = "https://cloudflareinsights.com";
+
 function htmlFiles(dir) {
   return readdirSync(dir).flatMap((name) => {
     const full = path.join(dir, name);
@@ -43,12 +59,12 @@ function inlineScriptHashes(html) {
 function policy(hashes) {
   return [
     "default-src 'self'",
-    `script-src 'self' ${hashes.join(" ")}`.trim(),
+    `script-src 'self' ${CF_ANALYTICS_SCRIPT} ${hashes.join(" ")}`.trim(),
     // React and the site use inline style attributes (for example --d delays).
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
-    `connect-src 'self' ${FORM_ORIGIN}`,
+    `connect-src 'self' ${FORM_ORIGIN} ${CF_ANALYTICS_CONNECT}`,
     `form-action 'self' ${FORM_ORIGIN}`,
     "manifest-src 'self'",
     "frame-src 'none'",

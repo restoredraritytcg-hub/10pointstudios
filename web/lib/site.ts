@@ -64,6 +64,12 @@ export const jsonLd = {
   sameAs: ["https://scanstationiq.com", "https://restoredraritytcg.com"],
 } as const;
 
+/**
+ * Footer Instagram link. Empty on purpose.
+ * Scott has not supplied a URL. Do not guess a handle.
+ */
+export const INSTAGRAM_URL: string = "";
+
 export const footerProjects = [
   {
     name: "ScanStationIQ",

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
+import { CloudflareAnalytics } from "@/components/CloudflareAnalytics";
 import { SiteBehaviors } from "@/components/SiteBehaviors";
+import { googleSiteVerification } from "@/lib/search-console";
 import {
   META_DESCRIPTION,
   OG_IMAGE_ALT,
@@ -12,8 +14,11 @@ import {
 import "./site.css";
 import "./extras.css";
 
+const googleVerification = googleSiteVerification();
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
   title: PAGE_TITLE,
   description: META_DESCRIPTION,
   applicationName: "10Point Studios",
@@ -71,6 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <CloudflareAnalytics />
         <SiteBehaviors />
       </body>
     </html>

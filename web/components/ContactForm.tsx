@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { LeadSourceFields } from "@/components/LeadSourceFields";
 import { contactCopy } from "@/lib/content";
 import { leadSource } from "@/lib/lead-source";
 import { inquiryMailto } from "@/lib/inquiry-mailto";
@@ -155,6 +156,7 @@ export function ContactForm({ defaultNeed = "" }: { defaultNeed?: string }) {
 
   return (
     <form className="form glass-dark reveal" action="#" method="post" noValidate onSubmit={onSubmit}>
+      <LeadSourceFields />
       <div className="hp" aria-hidden="true">
         <label htmlFor="company-website">Company website</label>
         <input
