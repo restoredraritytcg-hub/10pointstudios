@@ -176,7 +176,7 @@ export function CaseStudyView({ slug }: { slug: CaseSlug }) {
             <p>{study.results}</p>
           </>
         ) : null}
-        {study.quote ? (
+        {study.quote && study.quotePermission === "written" ? (
           <>
             <h2>Client quote</h2>
             <p>{study.quote}</p>

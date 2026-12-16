@@ -1,5 +1,7 @@
 import { PageShell } from "@/components/SiteChrome";
 import { PageHero, Section } from "@/components/InnerPages";
+import { Testimonials } from "@/components/Testimonials";
+import { ThirdContact } from "@/components/ThirdContact";
 import { TrueNorthOrderForm } from "@/components/TrueNorthOrderForm";
 import { WebsiteCheckForm } from "@/components/WebsiteCheckForm";
 import { pageMeta } from "@/lib/meta";
@@ -164,12 +166,16 @@ export default function WebsiteCheckPage() {
       <Section dark id="true-north-order">
         <h2>Order the True North Audit</h2>
         <TrueNorthOrderForm />
+        <Testimonials />
+        <ThirdContact />
       </Section>
 
       <Section dark id="free-check-form">
         <h2>{trueNorth.finalTitle}</h2>
         <p>{trueNorth.finalBody}</p>
         <WebsiteCheckForm />
+        <Testimonials />
+        <ThirdContact />
         <p className="form-alt">
           <em>
             <EmailText text={trueNorth.questions} />
