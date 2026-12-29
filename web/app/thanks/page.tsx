@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/**
+ * Lead count: every successful submit on the contact form, the Website Check
+ * form, and the True North form assigns the browser to this URL. That is a full
+ * page load. Cloudflare Web Analytics counts page views and does not support
+ * custom events, so a view of /thanks/ is the lead count once the beacon is
+ * allowed to run. Docs: https://developers.cloudflare.com/web-analytics/faq/
+ */
 export default function ThanksPage() {
   return (
     <>

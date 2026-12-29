@@ -64,6 +64,11 @@ export default function PrivacyPage() {
           A hidden “company website” field on those forms is a honeypot to catch spam and is
           not used as a real question.
         </p>
+        <p>
+          The forms also send utm_source, utm_medium, utm_campaign, and the referring page when
+          your browser has them. Those are not questions on the form. They are included so the
+          studio can see how you arrived.
+        </p>
 
         <h2>How that information is handled</h2>
         <ul>

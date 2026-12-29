@@ -1,6 +1,6 @@
 import { Mark, Wordmark } from "@/components/Mark";
 import { JsonLd } from "@/components/JsonLd";
-import { footerProjects, footerServices, jsonLd, STUDIO_EMAIL } from "@/lib/site";
+import { footerProjects, footerServices, INSTAGRAM_URL, jsonLd, STUDIO_EMAIL } from "@/lib/site";
 import type { ReactNode } from "react";
 
 export function SiteHeader() {
@@ -15,7 +15,7 @@ export function SiteHeader() {
           <a href="/#services">Capabilities</a>
           <a href="/work/">Work</a>
           <a href="/#process">Process</a>
-          <a href="/#about">About</a>
+          <a href="/about/">About</a>
           <a className="btn btn-accent" href="/#contact">
             Start a project
           </a>
@@ -41,6 +41,10 @@ export function SiteFooter() {
             © 2026 10Point Studios · Conroe, TX · <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
             {" · "}
             <a href="/privacy/">Privacy</a>
+            {" · "}
+            <a href="/terms/">Terms</a>
+            {" · "}
+            <a href="/accessibility/">Accessibility</a>
           </p>
           <p>
             {footerServices.map((item, index) => (
@@ -50,6 +54,11 @@ export function SiteFooter() {
               </span>
             ))}
           </p>
+          {INSTAGRAM_URL ? (
+            <p>
+              <a href={INSTAGRAM_URL}>Instagram</a>
+            </p>
+          ) : null}
           <p>
             Studio projects:{" "}
             {footerProjects.map((project, index) => (

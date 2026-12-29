@@ -409,6 +409,26 @@ button.btn:disabled {
   width: 20%;
 }
 
+.client-notes {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.client-notes blockquote {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--line-strong);
+}
+
+.client-notes p {
+  margin: 0;
+}
+
+.client-notes footer {
+  margin-top: 8px;
+}
+
 .faq {
   display: grid;
   gap: 22px;

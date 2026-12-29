@@ -3,6 +3,8 @@ import { ContactForm } from "@/components/ContactForm";
 import { JsonLd } from "@/components/JsonLd";
 import { Mark } from "@/components/Mark";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { Testimonials } from "@/components/Testimonials";
+import { ThirdContact } from "@/components/ThirdContact";
 import {
   about,
   capabilities,
@@ -297,6 +299,8 @@ export default function HomePage() {
             </div>
             <div>
               <ContactForm />
+              <Testimonials />
+              <ThirdContact />
               <p className="form-alt reveal">
                 Prefer email? <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
               </p>

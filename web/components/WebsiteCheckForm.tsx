@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { LeadSourceFields } from "@/components/LeadSourceFields";
 import { OptionalContextFields } from "@/components/OptionalContextFields";
 import {
   AUDIENCE_HINT,
@@ -147,6 +148,7 @@ export function WebsiteCheckForm() {
 
   return (
     <form className="form glass-dark reveal" action="#" method="post" noValidate onSubmit={onSubmit}>
+      <LeadSourceFields />
       <div className="hp" aria-hidden="true">
         <label htmlFor="check-company">Company</label>
         <input

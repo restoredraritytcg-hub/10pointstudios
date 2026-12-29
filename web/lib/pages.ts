@@ -97,6 +97,8 @@ export const caseStudies: Record<
     platformNote?: string;
     framing?: string;
     quote?: string;
+    /** A case-study quote renders only when this is "written". None are set. */
+    quotePermission?: "written";
     results?: string;
     launchDate?: string;
     news?: { text: string };
